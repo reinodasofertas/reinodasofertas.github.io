@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reino das Ofertas — Melhores Ofertas e Cupões</title>
+  <meta name="description" content="Procuramos as melhores ofertas e cupões de desconto do dia no Reino das Ofertas." />
+
+  <!-- Meta Pixel Code: substitui SEU_PIXEL_ID pelo ID real do Gerenciador de Eventos -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', 'SEU_PIXEL_ID');
+    fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=SEU_PIXEL_ID&ev=PageView&noscript=1" />
+  </noscript>
+  <!-- End Meta Pixel Code -->
+
+  <style>
+    :root {
+      --bg: #0e1116;
+      --card: #161b22;
+      --text: #f3f6fa;
+      --muted: #9aa4b2;
+      --accent: #22c55e;
+      --accent-hover: #16a34a;
+      --border: #262f3b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #182232 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 680px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 28px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      animation: fadeUp 0.55s ease-out both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 5vw, 40px);
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    p {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      text-decoration: none;
+      background: var(--accent);
+      color: #06210f;
+      font-weight: 700;
+      font-size: 17px;
+      padding: 16px 22px;
+      border-radius: 12px;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .cta:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .video-box {
+      margin-top: 28px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 16 / 9;
+      background: #0b0e13;
+    }
+
+    .video-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .footer {
+      margin-top: 24px;
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <span class="badge">@reinoofertasof</span>
+    <h1>Reino das Ofertas</h1>
+    <p>
+      Procuramos diariamente as melhores ofertas e cupões de desconto para você
+      não perder oportunidades. Entre no grupo e acompanhe os destaques.
+    </p>
+
+    <!-- Substitui SEULINK pelo convite do grupo do WhatsApp -->
+    <a id="btn-grupo" class="cta" href="https://chat.whatsapp.com/SEULINK" target="_blank" rel="noopener noreferrer">
+      Entrar no grupo de ofertas
+    </a>
+
+    <!-- Opcional: troca o URL pelo embed de um vídeo do YouTube/Vimeo ou remove este bloco -->
+    <div class="video-box">
+      <iframe
+        src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+        title="Apresentação Reino das Ofertas"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    <div class="footer">
+      Página oficial • Reino das Ofertas
+    </div>
+  </main>
+
+  <script>
+    document.getElementById('btn-grupo')?.addEventListener('click', function () {
+      if (typeof fbq === 'function') {
+        fbq('track', 'Lead');
+      }
+    });
+  </script>
+</body>
+</html>
