@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reino das Ofertas — Melhores Ofertas e Cupões</title>
-  <meta name="description" content="Procuramos as melhores ofertas e cupões de desconto do dia no Reino das Ofertas." />
+  <title>Reino das Ofertas — Ofertas e Cupons do Mercado Livre</title>
+  <meta name="description" content="Ofertas do Mercado Livre todos os dias. Cupom testado, preço antes/depois e grupo grátis no WhatsApp." />
 
-  <!-- Meta Pixel Code: substitui SEU_PIXEL_ID pelo ID real do Gerenciador de Eventos -->
+  <!-- Meta Pixel Code: substitua SEU_PIXEL_ID pelo ID real -->
   <script>
     !function(f,b,e,v,n,t,s)
     {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -27,147 +27,226 @@
 
   <style>
     :root {
-      --bg: #0e1116;
-      --card: #161b22;
-      --text: #f3f6fa;
-      --muted: #9aa4b2;
-      --accent: #22c55e;
-      --accent-hover: #16a34a;
-      --border: #262f3b;
+      --bg: #090b0f;
+      --card: #12161f;
+      --card-border: rgba(250, 204, 21, 0.22);
+      --text: #f8fafc;
+      --muted: #a8b3c4;
+      --gold: #facc15;
+      --whatsapp: #22c55e;
+      --whatsapp-hover: #16a34a;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: radial-gradient(circle at top, #182232 0%, var(--bg) 55%);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.14), transparent 48%),
+        var(--bg);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 24px 16px;
     }
 
-    .container {
+    .card {
       width: 100%;
-      max-width: 680px;
+      max-width: 460px;
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 36px 28px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
-      animation: fadeUp 0.55s ease-out both;
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 28px 22px 24px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+      animation: rise 0.45s ease-out both;
     }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(14px); }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: rgba(34, 197, 94, 0.12);
-      border: 1px solid rgba(34, 197, 94, 0.3);
-      padding: 6px 12px;
-      border-radius: 999px;
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       margin-bottom: 18px;
     }
 
+    .pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.3);
+      padding: 6px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+
+    .logo-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: 320px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: #fff;
+      margin-bottom: 20px;
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
     h1 {
-      font-size: clamp(28px, 5vw, 40px);
+      font-size: 28px;
       line-height: 1.15;
-      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
     }
 
-    p {
+    .subtitle {
       color: var(--muted);
-      font-size: 16px;
-      line-height: 1.6;
-      margin-bottom: 24px;
+      font-size: 15px;
+      line-height: 1.55;
+      margin-bottom: 18px;
     }
 
-    .cta {
-      display: inline-flex;
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .chip {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      font-size: 12px;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      display: flex;
       align-items: center;
       justify-content: center;
       width: 100%;
       text-decoration: none;
-      background: var(--accent);
-      color: #06210f;
-      font-weight: 700;
-      font-size: 17px;
-      padding: 16px 22px;
-      border-radius: 12px;
-      transition: transform 0.18s ease, background 0.18s ease;
-    }
-
-    .cta:hover {
-      background: var(--accent-hover);
-      transform: translateY(-2px);
-    }
-
-    .video-box {
-      margin-top: 28px;
+      background: var(--whatsapp);
+      color: #05210e;
+      font-weight: 800;
+      font-size: 16px;
+      padding: 16px 18px;
       border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      aspect-ratio: 16 / 9;
-      background: #0b0e13;
+      transition: transform 0.16s ease, background 0.16s ease;
+      margin-bottom: 10px;
     }
 
-    .video-box iframe {
+    .btn-primary:hover {
+      background: var(--whatsapp-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
       width: 100%;
-      height: 100%;
-      border: 0;
+      text-decoration: none;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      background: rgba(250, 204, 21, 0.06);
     }
 
     .footer {
-      margin-top: 24px;
-      font-size: 13px;
+      margin-top: 18px;
+      font-size: 12px;
       color: var(--muted);
       text-align: center;
+      line-height: 1.5;
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <span class="badge">@reinoofertasof</span>
-    <h1>Reino das Ofertas</h1>
-    <p>
-      Procuramos diariamente as melhores ofertas e cupões de desconto para você
-      não perder oportunidades. Entre no grupo e acompanhe os destaques.
-    </p>
-
-    <!-- Substitui SEULINK pelo convite do grupo do WhatsApp -->
-    <a id="btn-grupo" class="cta" href="https://chat.whatsapp.com/SEULINK" target="_blank" rel="noopener noreferrer">
-      Entrar no grupo de ofertas
-    </a>
-
-    <!-- Opcional: troca o URL pelo embed de um vídeo do YouTube/Vimeo ou remove este bloco -->
-    <div class="video-box">
-      <iframe
-        src="https://www.youtube.com/embed/dQw4w9WgXcQ"
-        title="Apresentação Reino das Ofertas"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowfullscreen>
-      </iframe>
+  <main class="card">
+    <div class="top-row">
+      <span class="pill">MERCADO LIVRE</span>
+      <a class="pill" href="https://www.instagram.com/reinoofertasof/" target="_blank" rel="noopener noreferrer">
+        @reinoofertasof
+      </a>
     </div>
 
+    <div class="logo-wrap">
+      <img src="./logo.jpeg" alt="Logo Reino das Ofertas" />
+    </div>
+
+    <h1>Reino das Ofertas</h1>
+    <p class="subtitle">
+      Procuramos ofertas do Mercado Livre todos os dias, com cupom testado e comparativo de preço antes/depois.
+    </p>
+
+    <div class="highlights">
+      <div class="chip">Cupons testados</div>
+      <div class="chip">Antes e depois</div>
+      <div class="chip">Grupo grátis</div>
+    </div>
+
+    <a
+      id="btn-whatsapp"
+      class="btn-primary"
+      href="https://chat.whatsapp.com/HCncdzGL2K62upTc5ZZP38?s=cl&p=a&iam=2"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Entrar no grupo grátis do WhatsApp
+    </a>
+
+    <a
+      id="btn-instagram"
+      class="btn-secondary"
+      href="https://www.instagram.com/reinoofertasof/"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Ver ofertas no Instagram (@reinoofertasof)
+    </a>
+
     <div class="footer">
-      Página oficial • Reino das Ofertas
+      Curadoria independente de ofertas • Sem promessa de baixar preço sob demanda
     </div>
   </main>
 
   <script>
-    document.getElementById('btn-grupo')?.addEventListener('click', function () {
+    document.getElementById('btn-whatsapp')?.addEventListener('click', function () {
       if (typeof fbq === 'function') {
-        fbq('track', 'Lead');
+        fbq('track', 'Lead', { content_name: 'grupo_whatsapp' });
+      }
+    });
+
+    document.getElementById('btn-instagram')?.addEventListener('click', function () {
+      if (typeof fbq === 'function') {
+        fbq('trackCustom', 'ClickInstagram', { handle: 'reinoofertasof' });
       }
     });
   </script>
